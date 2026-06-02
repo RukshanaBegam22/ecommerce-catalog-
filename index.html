@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Product Catalog</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* Navbar */
+nav{
+    background:#0f172a;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:.3s;
+}
+
+nav ul li:hover{
+    color:#38bdf8;
+}
+
+/* Hero */
+.hero{
+    height:60vh;
+    background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1523275335684-37898b6baf30');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:1.2rem;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#38bdf8;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+/* Search */
+.search-box{
+    text-align:center;
+    margin:30px;
+}
+
+.search-box input{
+    width:300px;
+    max-width:90%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+/* Products */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#0ea5e9;
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.buy-btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#0ea5e9;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.buy-btn:hover{
+    background:#0284c7;
+}
+
+/* About */
+.about{
+    padding:60px 20px;
+    text-align:center;
+    background:white;
+}
+
+.about h2{
+    margin-bottom:15px;
+}
+
+/* Contact */
+.contact{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.contact input,
+.contact textarea{
+    width:90%;
+    max-width:500px;
+    margin:10px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.contact button{
+    padding:12px 25px;
+    background:#0ea5e9;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* Routing */
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">ShopHub</div>
+<ul>
+<li onclick="showPage('home')">Home</li>
+<li onclick="showPage('products')">Products</li>
+<li onclick="showPage('about')">About</li>
+<li onclick="showPage('contact')">Contact</li>
+</ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page active">
+<div class="hero">
+<div>
+<h1>Modern E-Commerce Store</h1>
+<p>Professional Product Catalog Web Application</p>
+<a href="#" onclick="showPage('products')" class="btn">Shop Now</a>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="page">
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search Products..." onkeyup="searchProducts()">
+</div>
+
+<div class="products" id="productContainer">
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<div class="card-content">
+<h3>Running Shoes</h3>
+<p>Comfortable sports shoes.</p>
+<div class="price">₹2999</div>
+<button class="buy-btn">Add to Cart</button>
+</div>
+</div>
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f">
+<div class="card-content">
+<h3>Camera</h3>
+<p>High-quality photography camera.</p>
+<div class="price">₹15999</div>
+<button class="buy-btn">Add to Cart</button>
+</div>
+</div>
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+<div class="card-content">
+<h3>Smartphone</h3>
+<p>Latest Android smartphone.</p>
+<div class="price">₹24999</div>
+<button class="buy-btn">Add to Cart</button>
+</div>
+</div>
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+<div class="card-content">
+<h3>Headphones</h3>
+<p>Noise cancelling headphones.</p>
+<div class="price">₹3999</div>
+<button class="buy-btn">Add to Cart</button>
+</div>
+</div>
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+<div class="card-content">
+<h3>Watch</h3>
+<p>Premium smartwatch.</p>
+<div class="price">₹4999</div>
+<button class="buy-btn">Add to Cart</button>
+</div>
+</div>
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1583394838336-acd977736f90">
+<div class="card-content">
+<h3>Laptop</h3>
+<p>Powerful business laptop.</p>
+<div class="price">₹54999</div>
+<button class="buy-btn">Add to Cart</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+<div class="about">
+<h2>About ShopHub</h2>
+<p>
+ShopHub is a professional e-commerce product catalog
+built using HTML, CSS and JavaScript. It demonstrates
+client-side routing, responsive design, product search,
+and modern UI architecture.
+</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+<div class="contact">
+<h2>Contact Us</h2>
+<input type="text" placeholder="Your Name"><br>
+<input type="email" placeholder="Your Email"><br>
+<textarea rows="5" placeholder="Your Message"></textarea><br>
+<button onclick="sendMessage()">Send Message</button>
+</div>
+</section>
+
+<footer>
+<p>© 2026 ShopHub | Full-Stack Capstone Project</p>
+</footer>
+
+<script>
+// Client-side Routing
+function showPage(pageId){
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+document.getElementById(pageId).classList.add('active');
+}
+
+// Product Search
+function searchProducts(){
+let input=document.getElementById("search").value.toLowerCase();
+let products=document.querySelectorAll(".product");
+
+products.forEach(product=>{
+let text=product.innerText.toLowerCase();
+product.style.display=text.includes(input) ? "block":"none";
+});
+}
+
+// Contact Form
+function sendMessage(){
+alert("Message Sent Successfully!");
+}
+</script>
+
+</body>
+</html>
